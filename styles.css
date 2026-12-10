@@ -1,0 +1,428 @@
+/* Editorial Clinical Spatial Glass — Dra. Fernanda Costa Biomedicina
+   Palette: #6B5132 (Bronze Espresso), #DECDC1 (Warm Sand), #EDDFD5 (Champagne Cream), #FFFFFF */
+
+:root {
+  --bg-warm: #FAF6F3;
+  --bg-cream: #EDDFD5;
+  --bg-sand: #DECDC1;
+  --bg-pure: #FFFFFF;
+  --ink-espresso: #2D2318;
+  --bronze-primary: #6B5132;
+  --bronze-deep: #4A3720;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-warm);
+  color: var(--ink-espresso);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Scroll progress hairline */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #DECDC1 0%, #6B5132 60%, #4A3720 100%);
+  z-index: 70;
+  transition: width 0.08s linear;
+}
+
+/* Soft ambient backdrop so frosted glass visibly refracts warm tones & curves */
+.page-canvas {
+  background:
+    radial-gradient(ellipse 72% 48% at 50% -6%, rgba(222, 205, 193, 0.62) 0%, rgba(250, 246, 243, 0) 68%),
+    radial-gradient(ellipse 46% 36% at 88% 12%, rgba(107, 81, 50, 0.12) 0%, rgba(250, 246, 243, 0) 66%),
+    radial-gradient(ellipse 52% 40% at 10% 34%, rgba(237, 223, 213, 0.75) 0%, rgba(250, 246, 243, 0) 68%),
+    radial-gradient(ellipse 50% 38% at 86% 62%, rgba(222, 205, 193, 0.52) 0%, rgba(250, 246, 243, 0) 68%),
+    radial-gradient(ellipse 54% 40% at 18% 88%, rgba(237, 223, 213, 0.68) 0%, rgba(250, 246, 243, 0) 70%),
+    #FAF6F3;
+}
+
+/* ==================== DELICATE VISION-STYLE GLASS SYSTEM ==================== */
+
+/* Light frosted glass card (for info boxes, step cards, banner containers) */
+.glass-card {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.48) 55%,
+    rgba(237, 223, 213, 0.42) 100%
+  );
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(222, 205, 193, 0.35),
+    0 22px 48px -24px rgba(45, 35, 24, 0.16),
+    0 6px 18px -8px rgba(107, 81, 50, 0.08);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(222, 205, 193, 0.45),
+    0 28px 60px -22px rgba(74, 55, 32, 0.2),
+    0 10px 24px -10px rgba(107, 81, 50, 0.11);
+}
+
+/* Warm champagne frosted glass card */
+.glass-card-warm {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(237, 223, 213, 0.74) 0%,
+    rgba(237, 223, 213, 0.52) 55%,
+    rgba(222, 205, 193, 0.58) 100%
+  );
+  backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(107, 81, 50, 0.12),
+    0 24px 52px -24px rgba(74, 55, 32, 0.18);
+}
+
+/* Smoked bronze spatial glass (VisionOS dark pane look) */
+.glass-card-smoked {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(74, 55, 32, 0.88) 0%,
+    rgba(96, 73, 45, 0.82) 52%,
+    rgba(107, 81, 50, 0.88) 100%
+  );
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  border: 1px solid rgba(237, 223, 213, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 32px 68px -22px rgba(45, 35, 24, 0.42);
+}
+
+/* Inner delicate frosted glass sub-panel */
+.glass-sub {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 24px -14px rgba(45, 35, 24, 0.14);
+}
+
+.glass-sub-dark {
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(237, 223, 213, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Floating micro-tags */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 16px 36px -12px rgba(45, 35, 24, 0.18);
+}
+
+/* Dynamic specular glass sheen overlay on hover (driven by JS --mx, --my) */
+.glass-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.glass-tilt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0) 62%
+  );
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+
+.glass-card-smoked.glass-tilt::before {
+  background: radial-gradient(
+    480px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(237, 223, 213, 0.22),
+    rgba(237, 223, 213, 0) 62%
+  );
+}
+
+.glass-tilt:hover::before {
+  opacity: 1;
+}
+
+.glass-tilt > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Sticky frosted navbar */
+.navbar-glass {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 24px -16px rgba(45, 35, 24, 0.12);
+}
+
+.navbar-scrolled {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 36px -16px rgba(45, 35, 24, 0.18);
+  border-color: rgba(222, 205, 193, 0.72);
+}
+
+/* ==================== CURVED ORGANIC SILK RIBBONS ==================== */
+.silk-curve {
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes ribbonBreathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.015);
+  }
+}
+
+.ribbon-float {
+  animation: ribbonBreathe 11s ease-in-out infinite;
+}
+
+.ribbon-float-reverse {
+  animation: ribbonBreathe 13s ease-in-out 1.8s infinite reverse;
+}
+
+/* Draw-on-load subtle stroke motion */
+@keyframes strokeFlow {
+  0% {
+    stroke-dashoffset: 1800;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.curve-draw {
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 0;
+  animation: strokeFlow 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==================== HERO SCULPTED MOSAIC & HOTSPOTS ==================== */
+.mosaic-tile {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-mosaic-wrap:hover .mosaic-image {
+  transform: scale(1.03);
+}
+
+.mosaic-image {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* VisionOS-style luminous hotspot dots */
+@keyframes hotspotPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7), 0 4px 12px rgba(45, 35, 24, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(255, 255, 255, 0), 0 4px 12px rgba(45, 35, 24, 0.25);
+  }
+}
+
+.spatial-pin {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: hotspotPulse 3s ease-in-out infinite;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.spatial-pin::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #6B5132;
+}
+
+.spatial-pin:hover {
+  transform: scale(1.18);
+}
+
+/* Mini preview card hover arrow rotation */
+.mini-editorial-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease;
+}
+
+.mini-editorial-card:hover {
+  transform: translateY(-4px);
+}
+
+.mini-editorial-card .mini-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+}
+
+.mini-editorial-card:hover .mini-arrow {
+  transform: translate(1px, -1px) scale(1.06);
+  background-color: #6B5132;
+  color: #FFFFFF;
+}
+
+/* Pill button micro-interaction */
+.btn-pill {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease;
+}
+
+.btn-pill:hover {
+  transform: translateY(-2px);
+}
+
+.btn-pill .arrow-circle {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-pill:hover .arrow-circle {
+  transform: translateX(3px) scale(1.04);
+}
+
+/* Continuous minimalist editorial ticker */
+@keyframes editorialTicker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: editorialTicker 34s linear infinite;
+}
+
+.ticker-wrapper:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Organic subtle float for decorative hero badges */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.float-slow {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+.float-slower {
+  animation: gentleFloat 7.5s ease-in-out 1.4s infinite;
+}
+
+/* Scroll reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+
+/* Active tab indicator inside ecosystem mockup */
+.eco-tab[aria-selected="true"] {
+  background-color: rgba(237, 223, 213, 0.24);
+  color: #FFFFFF;
+  border-color: rgba(237, 223, 213, 0.36);
+}
+
+/* Tab panel smooth fade */
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eco-panel-animate {
+  animation: panelIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .float-slow,
+  .float-slower,
+  .ribbon-float,
+  .ribbon-float-reverse,
+  .curve-draw,
+  .spatial-pin {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
