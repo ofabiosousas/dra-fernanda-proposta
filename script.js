@@ -3,8 +3,8 @@
 (function () {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Optional: configure the commercial WhatsApp number here (country + area code, digits only)
-  const WHATSAPP_PHONE = '';
+  // Commercial WhatsApp number (country + area code, digits only)
+  const WHATSAPP_PHONE = '5562992172744';
 
   const WHATSAPP_MESSAGES = {
     opcao1:
